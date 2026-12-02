@@ -13,36 +13,17 @@ if (-not $pythonCandidates) {
 
 $python = $pythonCandidates[0]
 $exporter = Join-Path $repo "scripts\export_dashboard.py"
-$dataFile = Join-Path $repo "data\dashboard.json"
+$publisher = Join-Path $repo "scripts\publish_to_supabase.py"
 
 & $python $exporter
 if ($LASTEXITCODE -ne 0) {
     throw "Dashboard export failed with exit code $LASTEXITCODE."
 }
 
-Push-Location $repo
-try {
-    & git -c "safe.directory=$safeRepo" add "data/dashboard.json"
-    & git -c "safe.directory=$safeRepo" diff --cached --quiet
-    if ($LASTEXITCODE -eq 0) {
-        Write-Host "Dashboard data has not changed; nothing to publish."
-        exit 0
-    }
-
-    $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
-    & git -c "safe.directory=$safeRepo" commit -m "data: refresh dashboard $stamp"
-    if ($LASTEXITCODE -ne 0) {
-        throw "Git commit failed with exit code $LASTEXITCODE."
-    }
-
-    & git -c "safe.directory=$safeRepo" push
-    if ($LASTEXITCODE -ne 0) {
-        throw "Git push failed with exit code $LASTEXITCODE."
-    }
-
-    Write-Host "Published: https://weige582818.github.io/duanxianlianban/"
-    Write-Host "GitHub Pages usually refreshes within one minute."
+& $python $publisher
+if ($LASTEXITCODE -ne 0) {
+    throw "Supabase publish failed with exit code $LASTEXITCODE."
 }
-finally {
-    Pop-Location
-}
+
+Write-Host "Published: https://weige582818.github.io/duanxianlianban/"
+Write-Host "Members can refresh the dashboard to see the latest data."

@@ -1,4 +1,3 @@
-const DATA_URL = "./data/dashboard.json";
 const FAVORITES_KEY = "duanxian-favorites";
 const PAGE_SIZE = 12;
 
@@ -101,19 +100,6 @@ function showToast(message) {
   toast.classList.add("is-visible");
   window.clearTimeout(showToast.timer);
   showToast.timer = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
-}
-
-async function loadData() {
-  try {
-    const response = await fetch(DATA_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    state.data = data;
-    hydratePage(data);
-  } catch (error) {
-    console.error(error);
-    renderLoadError();
-  }
 }
 
 function hydratePage(data) {
@@ -750,15 +736,15 @@ function renderLoadError() {
     list.innerHTML = `
       <div class="empty-state">
         <span aria-hidden="true">!</span>
-        <h3>数据文件暂时无法读取</h3>
-        <p>请确认 <code>data/dashboard.json</code> 已生成，并刷新页面重试。</p>
+        <h3>看板数据暂时无法读取</h3>
+        <p>请确认管理员已经登录并发布最新数据，然后刷新页面重试。</p>
         <button class="button button-secondary" type="button" data-retry>重新加载</button>
       </div>
     `;
     $("[data-retry]", list)?.addEventListener("click", () => location.reload());
   }
   setText("[data-briefing-title]", "看板数据尚未加载");
-  setText("[data-briefing-body]", "请先生成数据文件，或检查 GitHub Pages 部署是否完成。");
+  setText("[data-briefing-body]", "请登录后检查数据权限，或联系管理员发布最新数据。");
 }
 
 function openModal(dialog) {
@@ -839,5 +825,10 @@ function bindGlobalControls() {
 
 document.addEventListener("DOMContentLoaded", () => {
   bindGlobalControls();
-  loadData();
+  window.DuanxianAuth?.init({
+    onAuthorized: (payload) => {
+      state.data = payload;
+      hydratePage(payload);
+    },
+  });
 });

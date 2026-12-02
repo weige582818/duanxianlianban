@@ -23,8 +23,109 @@
       })();
     </script>
   </head>
-  <body>
+  <body class="auth-locked">
     <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="auth-gate" data-auth-gate>
+      <div class="auth-atmosphere" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <section class="auth-intro">
+        <a class="brand auth-brand" href="#" aria-label="短线连板">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M8 34 17 22l8 7L40 9l-6 21-11 9-8-7-7 2Z"></path><circle cx="38" cy="10" r="4"></circle></svg>
+          </span>
+          <span class="brand-copy"><strong>短线连板</strong><small>一进二研究台</small></span>
+        </a>
+        <div class="auth-intro-copy">
+          <p class="eyebrow"><span></span>MEMBERS · PRIVATE RESEARCH</p>
+          <h1>先验证身份，<br>再进入盘面。</h1>
+          <p>成员使用管理员开通的邮箱和自己的登录密码进入。管理员可随时添加、停用访问权限。</p>
+        </div>
+        <div class="auth-proof">
+          <span><i></i>受保护数据</span>
+          <span><i></i>密码登录</span>
+          <span><i></i>管理员授权</span>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-card-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg>
+        </div>
+        <div class="auth-step" data-auth-step="email">
+          <p class="panel-label">成员登录</p>
+          <h2 id="auth-title">登录研究台</h2>
+          <p class="auth-description">使用管理员已开通的邮箱和密码进入。</p>
+          <form class="auth-form" data-login-form>
+            <label>
+              <span>邮箱地址</span>
+              <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label>
+              <span>登录密码</span>
+              <input type="password" name="password" autocomplete="current-password" minlength="8" placeholder="至少 8 位" required>
+            </label>
+            <button class="button button-primary auth-submit" type="submit">
+              <span>登录</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </form>
+          <button class="auth-text-button" type="button" data-auth-show-signup>首次使用？设置登录密码</button>
+        </div>
+
+        <div class="auth-step" data-auth-step="signup" hidden>
+          <p class="panel-label">首次设置</p>
+          <h2>设置登录密码</h2>
+          <p class="auth-description">请使用管理员已经添加的邮箱创建账号。密码至少 8 位。</p>
+          <form class="auth-form" data-signup-form>
+            <label>
+              <span>邮箱地址</span>
+              <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label>
+              <span>设置密码</span>
+              <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="至少 8 位" required>
+            </label>
+            <label>
+              <span>确认密码</span>
+              <input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="再次输入密码" required>
+            </label>
+            <button class="button button-primary auth-submit" type="submit">
+              <span>创建账号并登录</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </form>
+          <button class="auth-text-button" type="button" data-auth-show-login>已有密码，返回登录</button>
+        </div>
+
+        <div class="auth-step" data-auth-step="code" hidden>
+          <p class="panel-label">验证邮箱</p>
+          <h2>输入验证码</h2>
+          <p class="auth-description">登录邮件已发送至 <strong data-auth-email>--</strong>，有效期约 10 分钟。</p>
+          <form class="auth-form" data-verify-form>
+            <label>
+              <span>6 位验证码</span>
+              <input class="otp-input" type="text" name="token" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+            </label>
+            <button class="button button-primary auth-submit" type="submit">
+              <span>验证并进入</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </form>
+          <button class="auth-text-button" type="button" data-auth-back>更换邮箱</button>
+        </div>
+
+        <div class="auth-step auth-status-step" data-auth-step="status" hidden>
+          <span class="auth-status-icon" data-auth-status-icon aria-hidden="true">i</span>
+          <h2 data-auth-status-title>正在检查访问权限</h2>
+          <p class="auth-description" data-auth-status-message>请稍候…</p>
+          <button class="button button-secondary auth-submit" type="button" data-auth-retry hidden>重新检查</button>
+          <button class="auth-text-button" type="button" data-auth-signout hidden>退出登录</button>
+        </div>
+        <p class="auth-message" data-auth-message role="status" aria-live="polite"></p>
+        <p class="auth-legal">仅供研究与学习，不构成投资建议。登录即表示你理解数据与市场风险。</p>
+      </section>
+    </div>
     <div class="ambient ambient-one" aria-hidden="true"></div>
     <div class="ambient ambient-two" aria-hidden="true"></div>
 
@@ -55,6 +156,10 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span data-data-date>读取中</span>
         </span>
+        <button class="account-button" type="button" data-account-button hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          <span data-account-label>账户</span>
+        </button>
         <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="切换深浅色主题">
           <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -452,8 +557,8 @@
           <div class="guide-callout">
             <div>
               <span class="panel-label">数据更新</span>
-              <h3>本地导出，GitHub Pages 静态发布</h3>
-              <p>每天复盘完成后运行一次导出脚本，再提交数据文件即可更新公开页面。</p>
+              <h3>本机导出，Supabase 私密发布</h3>
+              <p>每天复盘完成后运行一次发布脚本，数据只向已登录成员开放。</p>
             </div>
             <button class="button button-primary" type="button" data-open-deploy>
               查看更新步骤
@@ -538,15 +643,82 @@
       </div>
       <div class="modal-body prose">
         <ol class="deploy-steps">
-          <li><strong>导出数据</strong><span>运行 <code>scripts/export_dashboard.py</code>，更新 <code>data/dashboard.json</code>。</span></li>
-          <li><strong>提交代码</strong><span>执行 <code>git add</code>、<code>git commit</code>，说明本次数据日期。</span></li>
-          <li><strong>推送发布</strong><span>执行 <code>git push</code>，GitHub Actions 会自动重新部署 Pages。</span></li>
+          <li><strong>确认 Hermes 数据</strong><span>等待早盘推送和收盘复盘完成。</span></li>
+          <li><strong>执行发布脚本</strong><span>运行 <code>scripts/publish_dashboard.ps1</code>。</span></li>
+          <li><strong>成员刷新页面</strong><span>数据会更新到 Supabase，不需要重新发布 GitHub 代码。</span></li>
         </ol>
-        <p>仓库首次发布时，需要在 GitHub 的 Pages 设置中选择 <code>GitHub Actions</code> 作为部署来源。</p>
+        <p>GitHub 只保存网页代码，行情数据保存在 Supabase 的受保护数据表中。</p>
+      </div>
+    </dialog>
+
+    <dialog class="modal account-modal" id="account-modal" aria-labelledby="account-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="panel-label">成员中心</span>
+          <h2 id="account-modal-title">账户与访问权限</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="关闭账户设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="account-summary">
+          <span class="account-avatar" data-account-avatar aria-hidden="true">研</span>
+          <div>
+            <strong data-account-email>--</strong>
+            <span data-account-role>成员</span>
+          </div>
+          <span class="tag tag-accent" data-admin-badge hidden>管理员</span>
+        </div>
+
+        <section class="admin-section" data-admin-section hidden>
+          <div class="admin-section-head">
+            <div>
+              <span class="panel-label">成员管理</span>
+              <h3>添加或移除可登录邮箱</h3>
+            </div>
+          </div>
+          <form class="member-form" data-member-form>
+            <label>
+              <span>成员邮箱</span>
+              <input type="email" name="email" autocomplete="off" placeholder="member@example.com" required>
+            </label>
+            <label>
+              <span>备注（可选）</span>
+              <input type="text" name="note" maxlength="80" placeholder="例如：家人、同事">
+            </label>
+            <button class="button button-primary" type="submit">添加成员</button>
+          </form>
+          <div class="member-list" data-member-list>
+            <p class="loading-copy">正在读取成员列表…</p>
+          </div>
+        </section>
+
+        <section class="admin-section" data-publish-section hidden>
+          <div class="admin-section-head">
+            <div>
+              <span class="panel-label">数据发布</span>
+              <h3>上传最新看板数据</h3>
+            </div>
+          </div>
+          <p class="admin-help">选择本机导出的 <code>dashboard.json</code>，上传后所有已授权成员会看到同一份最新数据。</p>
+          <label class="button button-secondary upload-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
+            <span data-upload-label>选择数据文件</span>
+            <input type="file" accept=".json,application/json" data-snapshot-file hidden>
+          </label>
+        </section>
+
+        <div class="account-actions">
+          <span data-snapshot-updated>数据尚未导入</span>
+          <button class="button button-ghost" type="button" data-logout>退出登录</button>
+        </div>
       </div>
     </dialog>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="./assets/config.js" defer></script>
+    <script src="./assets/auth.js" defer></script>
     <script src="./assets/app.js" defer></script>
   </body>
 </html>

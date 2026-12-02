@@ -15,3 +15,10 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+.env.local
+data/dashboard.json
+
+# Local Supabase setup material
+supabase/setup-admin.sql
+supabase/setup-local.sql
+.tmp-deps/
