@@ -13,7 +13,15 @@
 
 ## 更新数据
 
-本机 Hermes 新数据写入后，执行：
+本机 Hermes 新数据写入后，可以直接运行一键发布脚本：
+
+```powershell
+.\scripts\publish_dashboard.ps1
+```
+
+脚本会导出最新数据、提交 `data/dashboard.json` 并推送到 GitHub。没有新变化时不会创建空提交。
+
+也可以分步执行：
 
 ```powershell
 & "C:\Users\Administrator\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe" .\scripts\export_dashboard.py
