@@ -246,7 +246,7 @@ def build_payload(
                 ROUND(SUM(amount), 0) AS amount
             FROM first_boards
             WHERE date = ?
-            GROUP BY name
+            GROUP BY COALESCE(NULLIF(industry, ''), '其他')
             ORDER BY count DESC, amount DESC
             LIMIT 20
             """,
