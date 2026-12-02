@@ -27,6 +27,7 @@ DEFAULT_MORNING_DIR = Path(
     r"C:\Users\Administrator\AppData\Local\hermes\cron\output\1650e90dbd51"
 )
 SHANGHAI = timezone(timedelta(hours=8))
+REPORT_HISTORY_LIMIT = 35
 
 
 def rows(conn: sqlite3.Connection, sql: str, params: Iterable[Any] = ()) -> list[dict[str, Any]]:
@@ -129,11 +130,20 @@ def compact_board(row: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def read_latest_report(report_dir: Path, title: str) -> dict[str, Any] | None:
+def read_report_history(
+    report_dir: Path,
+    title: str,
+    limit: int = REPORT_HISTORY_LIMIT,
+) -> list[dict[str, Any]]:
     if not report_dir.exists():
-        return None
-    files = sorted(report_dir.glob("*.md"), key=lambda path: path.name)
-    for path in reversed(files):
+        return []
+    files = sorted(report_dir.glob("*.md"), key=lambda path: path.name, reverse=True)
+    reports: list[dict[str, Any]] = []
+    seen_dates: set[str] = set()
+    for path in files:
+        date = path.stem[:10]
+        if date in seen_dates:
+            continue
         try:
             content = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -141,12 +151,20 @@ def read_latest_report(report_dir: Path, title: str) -> dict[str, Any] | None:
         marker = "## Response"
         body = content.split(marker, 1)[1].strip() if marker in content else content.strip()
         if body:
-            return {
-                "date": path.stem[:10],
+            reports.append({
+                "date": date,
                 "title": title,
                 "markdown": body[:12000],
-            }
-    return None
+            })
+            seen_dates.add(date)
+            if len(reports) >= limit:
+                break
+    return reports
+
+
+def read_latest_report(report_dir: Path, title: str) -> dict[str, Any] | None:
+    reports = read_report_history(report_dir, title, limit=1)
+    return reports[0] if reports else None
 
 
 def build_payload(
@@ -468,6 +486,10 @@ def build_payload(
             "tracking": tracking,
             "latest_morning": read_latest_report(morning_dir, "早盘竞价推送"),
             "latest_review": read_latest_report(review_dir, "收盘复盘"),
+            "report_history": {
+                "morning": read_report_history(morning_dir, "早盘竞价推送"),
+                "review": read_report_history(review_dir, "收盘复盘"),
+            },
         }
         return payload
     finally:

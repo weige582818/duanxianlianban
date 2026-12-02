@@ -928,6 +928,33 @@ html[data-theme="dark"] .theme-button .moon-icon {
   white-space: nowrap;
 }
 
+.report-date-select {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.report-date-select select {
+  height: 31px;
+  padding: 0 27px 0 10px;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: 0;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.report-date-select select:focus {
+  border-color: var(--line-strong);
+}
+
 .morning-content {
   position: relative;
   max-height: 390px;
@@ -3396,6 +3423,8 @@ html[data-theme="dark"] .morning-content .report-code {
   .morning-meta {
     align-items: center;
     flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
   }
 
   .morning-content {
@@ -3409,6 +3438,10 @@ html[data-theme="dark"] .morning-content .report-code {
     justify-content: center;
     gap: 3px;
     padding-block: 13px;
+  }
+
+  .report-date-select {
+    margin-left: auto;
   }
 
   .briefing h2 {

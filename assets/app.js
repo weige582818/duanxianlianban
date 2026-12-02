@@ -8,6 +8,8 @@ const state = {
   favorites: new Set(readFavorites()),
   boardSearch: "",
   reviewExpanded: false,
+  morningReports: [],
+  reviewReports: [],
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -123,13 +125,12 @@ function hydratePage(data) {
   setText("[data-current-year]", String(meta.generated_at || "").slice(0, 4) || new Date().getFullYear());
 
   renderBriefing(data, sentiment);
-  renderMorning(data.latest_morning);
+  initializeReportReplay(data);
   populateDateFilter(data.candidates);
   bindCandidateControls();
   applyCandidateFilters();
   renderPerformanceChart(data.daily_history);
   renderHistoryRows(data.daily_history);
-  renderReview(data.latest_review);
   renderMarket(market, data.sectors);
   renderBoards(data.latest_boards);
   renderStrategy(data.strategy);
@@ -538,7 +539,6 @@ function renderReview(review) {
     body.innerHTML = '<p>复盘文本暂未导出，页面中的统计图仍来自本地数据库。</p>';
     return;
   }
-  setText("[data-review-date]", formatDate(review.date, true));
   body.innerHTML = reportToHtml(review.markdown);
 }
 
@@ -546,12 +546,73 @@ function renderMorning(morning) {
   const body = $("[data-morning-body]");
   if (!body) return;
   if (!morning?.markdown) {
-    setText("[data-morning-date]", "暂无数据");
     body.innerHTML = '<p>暂未读取到早盘竞价推送，结构化候选数据仍可正常查看。</p>';
     return;
   }
-  setText("[data-morning-date]", formatDate(morning.date, true));
   body.innerHTML = reportToHtml(morning.markdown);
+}
+
+function initializeReportReplay(data) {
+  bindReportReplay();
+  const history = data.report_history || {};
+  state.morningReports = Array.isArray(history.morning) && history.morning.length
+    ? history.morning
+    : data.latest_morning
+      ? [data.latest_morning]
+      : [];
+  state.reviewReports = Array.isArray(history.review) && history.review.length
+    ? history.review
+    : data.latest_review
+      ? [data.latest_review]
+      : [];
+
+  populateReportSelect("[data-morning-date-select]", state.morningReports, data.meta.data_as_of);
+  populateReportSelect("[data-review-date-select]", state.reviewReports, data.meta.data_as_of);
+  renderMorning(selectedReport(state.morningReports, "[data-morning-date-select]"));
+  renderReview(selectedReport(state.reviewReports, "[data-review-date-select]"));
+}
+
+function populateReportSelect(selector, reports, preferredDate) {
+  const select = $(selector);
+  if (!select) return;
+  const previous = select.value;
+  select.innerHTML = reports.length
+    ? reports
+        .map(
+          (report) =>
+            `<option value="${escapeHtml(report.date)}">${formatDate(report.date, true)}</option>`,
+        )
+        .join("")
+    : '<option value="">暂无历史记录</option>';
+  const preferred = normalizeReportDate(preferredDate);
+  const nextValue =
+    reports.find((report) => report.date === previous)?.date ||
+    reports.find((report) => report.date === preferred)?.date ||
+    reports[0]?.date ||
+    "";
+  select.value = nextValue;
+}
+
+function normalizeReportDate(value) {
+  const raw = String(value || "").replaceAll("-", "");
+  if (raw.length !== 8) return "";
+  return `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`;
+}
+
+function selectedReport(reports, selector) {
+  const selectedDate = $(selector)?.value;
+  return reports.find((report) => report.date === selectedDate) || reports[0] || null;
+}
+
+function bindReportReplay() {
+  if (bindReportReplay.bound) return;
+  bindReportReplay.bound = true;
+  $("[data-morning-date-select]")?.addEventListener("change", () => {
+    renderMorning(selectedReport(state.morningReports, "[data-morning-date-select]"));
+  });
+  $("[data-review-date-select]")?.addEventListener("change", () => {
+    renderReview(selectedReport(state.reviewReports, "[data-review-date-select]"));
+  });
 }
 
 function reportToHtml(markdown) {

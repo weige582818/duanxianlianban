@@ -13,8 +13,8 @@
     <meta property="og:description" content="把复杂盘面，收敛为少数可验证的信号。">
     <meta property="og:type" content="website">
     <title>短线连板 · 一进二研究台</title>
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261202-2">
-    <link rel="stylesheet" href="./assets/styles.css?v=20261202-2">
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261202-3">
+    <link rel="stylesheet" href="./assets/styles.css?v=20261202-3">
     <script>
       (() => {
         const saved = localStorage.getItem("duanxian-theme");
@@ -285,11 +285,14 @@
             <div>
               <p class="section-kicker"><span>竞价</span>早盘推送</p>
               <h2 id="morning-title">开盘前，系统看到了什么</h2>
-              <p>情绪周期、市场风格、梯队晋级、主攻方向与风险判断，按当日盘前原文展示。</p>
+              <p>情绪周期、市场风格、梯队晋级与风险判断，可按日期回放最近 35 个交易日。</p>
             </div>
             <div class="morning-meta">
               <span class="tag tag-accent">竞价寻龙</span>
-              <time data-morning-date>--</time>
+              <label class="report-date-select">
+                <span>回放日期</span>
+                <select data-morning-date-select aria-label="选择早盘竞价推送日期"></select>
+              </label>
             </div>
           </div>
           <div class="morning-content" data-morning-body>
@@ -423,7 +426,10 @@
             <aside class="replay-card" aria-labelledby="replay-title">
               <div class="replay-topline">
                 <span>AI 复盘摘要</span>
-                <span class="tag tag-neutral" data-review-date>最近复盘</span>
+                <label class="report-date-select">
+                  <span>回放日期</span>
+                  <select data-review-date-select aria-label="选择收盘复盘日期"></select>
+                </label>
               </div>
               <h3 id="replay-title">从结果里找下一次的过滤器</h3>
               <div class="review-body" data-review-body>
@@ -718,8 +724,8 @@
     </dialog>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
-    <script src="./assets/config.js?v=20261202-2" defer></script>
-    <script src="./assets/auth.js?v=20261202-2" defer></script>
-    <script src="./assets/app.js?v=20261202-2" defer></script>
+    <script src="./assets/config.js?v=20261202-3" defer></script>
+    <script src="./assets/auth.js?v=20261202-3" defer></script>
+    <script src="./assets/app.js?v=20261202-3" defer></script>
   </body>
 </html>
