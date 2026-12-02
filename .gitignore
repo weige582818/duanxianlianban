@@ -1,0 +1,17 @@
+# Local data source and generated QA artifacts
+.edge-*/
+*.pyc
+__pycache__/
+desktop*.png
+mobile*.png
+preview*.png
+
+# Python virtual environments
+.venv/
+venv/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f3f0e8">
+    <meta
+      name="description"
+      content="短线连板一进二研究台：候选筛选、历史命中、首板池、板块梯队与复盘归因。仅供研究学习。"
+    >
+    <meta property="og:title" content="短线连板 · 一进二研究台">
+    <meta property="og:description" content="把复杂盘面，收敛为少数可验证的信号。">
+    <meta property="og:type" content="website">
+    <title>短线连板 · 一进二研究台</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <link rel="stylesheet" href="./assets/styles.css">
+    <script>
+      (() => {
+        const saved = localStorage.getItem("duanxian-theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved || preferred;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#overview" aria-label="短线连板首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M8 34 17 22l8 7L40 9l-6 21-11 9-8-7-7 2Z"></path>
+            <circle cx="38" cy="10" r="4"></circle>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>短线连板</strong>
+          <small>一进二研究台</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="#signals">候选</a>
+        <a href="#history">复盘</a>
+        <a href="#market">首板池</a>
+        <a href="#guide">说明</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="data-stamp" title="数据源日期">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-data-date>读取中</span>
+        </span>
+        <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="切换深浅色主题">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section-shell" id="overview" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>A 股短线研究 · 公开数据看板</p>
+          <h1 id="hero-title">
+            把复杂盘面，<br>
+            收敛为<span class="title-mark">关键信号</span>。
+          </h1>
+          <p class="hero-lede">
+            不堆指标，不制造确定性。将首板、竞价、板块合力与历史结果放在同一张图里，
+            先看风险，再做选择。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#signals">
+              查看最新候选
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </a>
+            <button class="button button-secondary" type="button" data-open-guide>
+              先看数据口径
+            </button>
+          </div>
+          <p class="hero-note">
+            <span class="hero-note-icon" aria-hidden="true">i</span>
+            研究工具，不构成投资建议。历史结果不代表未来表现。
+          </p>
+        </div>
+
+        <div class="signal-visual" aria-label="最新盘面信号摘要">
+          <div class="signal-grid" aria-hidden="true"></div>
+          <div class="orbit orbit-outer" aria-hidden="true"></div>
+          <div class="orbit orbit-inner" aria-hidden="true"></div>
+          <div class="signal-core">
+            <span class="signal-label">最近交易日</span>
+            <strong data-hero-date>--/--</strong>
+            <span class="signal-phase" data-sentiment-phase>分析中</span>
+          </div>
+          <article class="signal-chip chip-top">
+            <span>推送候选</span>
+            <strong data-hero-pushes>--</strong>
+            <small>只做少而清晰</small>
+          </article>
+          <article class="signal-chip chip-right">
+            <span>最高评分</span>
+            <strong data-hero-score>--</strong>
+            <small>规则评分，非概率</small>
+          </article>
+          <article class="signal-chip chip-bottom">
+            <span>历史命中</span>
+            <strong data-hero-rate>--</strong>
+            <small data-hero-rate-note>按次日涨停</small>
+          </article>
+          <span class="orbit-point point-one" aria-hidden="true"></span>
+          <span class="orbit-point point-two" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="metric-band section-shell" aria-label="核心数据摘要">
+        <article class="metric-item">
+          <span>首板池</span>
+          <strong data-metric-boards>--</strong>
+          <small>最近交易日</small>
+        </article>
+        <article class="metric-item">
+          <span>连板高度</span>
+          <strong><span data-metric-height>--</span><em>板</em></strong>
+          <small>按涨停统计</small>
+        </article>
+        <article class="metric-item">
+          <span>宽基上涨</span>
+          <strong><span data-metric-up>--</span><em>家</em></strong>
+          <small data-metric-breadth>市场宽度</small>
+        </article>
+        <article class="metric-item metric-accent">
+          <span>累计样本</span>
+          <strong><span data-metric-pushes>--</span><em>次</em></strong>
+          <small>已推送候选</small>
+        </article>
+      </section>
+
+      <section class="section-shell briefing" aria-labelledby="briefing-title">
+        <div class="briefing-copy">
+          <div class="section-kicker">
+            <span>盘面速读</span>
+            <span data-briefing-date>--</span>
+          </div>
+          <h2 id="briefing-title" data-briefing-title>正在读取最近交易日数据</h2>
+          <p data-briefing-body>
+            将首板数量、市场宽度、板块集中度和候选评分组合成一段可追溯的观察结论。
+          </p>
+        </div>
+        <div class="briefing-facts">
+          <div>
+            <span>涨停样本</span>
+            <strong data-briefing-limit-up>--</strong>
+          </div>
+          <div>
+            <span>下跌家数</span>
+            <strong data-briefing-down>--</strong>
+          </div>
+          <div>
+            <span>领涨板块</span>
+            <strong data-briefing-sector>--</strong>
+          </div>
+        </div>
+        <div class="briefing-rule" aria-hidden="true"></div>
+      </section>
+
+      <section class="section-shell content-section" id="signals" aria-labelledby="signals-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker"><span>01</span>候选观察</p>
+            <h2 id="signals-title">今天值得看什么</h2>
+            <p>先过滤噪声，再比较评分、竞价缺口与板块归属。</p>
+          </div>
+          <button class="text-button" type="button" data-copy-link>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            分享此视图
+          </button>
+        </div>
+
+        <div class="toolbar" aria-label="候选筛选">
+          <label class="field search-field">
+            <span class="sr-only">搜索股票</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input type="search" data-search placeholder="搜索名称、代码或行业" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>交易日</span>
+            <select data-date-filter></select>
+          </label>
+          <label class="field">
+            <span>结果</span>
+            <select data-result-filter>
+              <option value="all">全部</option>
+              <option value="hit">命中</option>
+              <option value="miss">未命中</option>
+              <option value="pending">待验证</option>
+            </select>
+          </label>
+          <label class="switch-field">
+            <input type="checkbox" data-pushed-only checked>
+            <span class="switch-track" aria-hidden="true"><span></span></span>
+            <span>仅看推送</span>
+          </label>
+          <label class="field field-sort">
+            <span>排序</span>
+            <select data-sort>
+              <option value="score">评分优先</option>
+              <option value="gap">竞价缺口</option>
+              <option value="result">表现优先</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="list-meta">
+          <p><strong data-list-count>0</strong> 条候选 <span data-filter-summary></span></p>
+          <div class="legend" aria-label="结果图例">
+            <span><i class="legend-dot hit"></i>命中</span>
+            <span><i class="legend-dot miss"></i>未命中</span>
+            <span><i class="legend-dot pending"></i>待验证</span>
+          </div>
+        </div>
+
+        <div class="candidate-list" data-candidate-list aria-live="polite"></div>
+        <div class="empty-state" data-empty-state hidden>
+          <span aria-hidden="true">∅</span>
+          <h3>没有符合当前条件的候选</h3>
+          <p>试试切换交易日、关闭“仅看推送”或清空搜索。</p>
+          <button class="button button-secondary" type="button" data-reset-filters>重置筛选</button>
+        </div>
+        <button class="load-more button button-ghost" type="button" data-load-more hidden>显示更多</button>
+      </section>
+
+      <section class="history-section" id="history" aria-labelledby="history-title">
+        <div class="section-shell content-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker"><span>02</span>历史复盘</p>
+              <h2 id="history-title">结果比故事更重要</h2>
+              <p>按交易日还原推送数量与次日涨停结果，不为单次成败找理由。</p>
+            </div>
+            <div class="stat-pair" aria-label="累计命中率">
+              <span>累计命中率</span>
+              <strong data-overall-rate>--</strong>
+            </div>
+          </div>
+
+          <div class="performance-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-label">近 20 个交易日</span>
+                <h3>每日命中率</h3>
+              </div>
+              <div class="chart-legend">
+                <span><i class="line-key"></i>命中率</span>
+                <span><i class="bar-key"></i>推送数</span>
+              </div>
+            </div>
+            <div class="chart-wrap" data-performance-chart>
+              <p class="loading-copy">正在绘制曲线…</p>
+            </div>
+          </div>
+
+          <div class="history-layout">
+            <div class="history-table-wrap">
+              <div class="panel-head compact">
+                <div>
+                  <span class="panel-label">交易日明细</span>
+                  <h3>推送与命中</h3>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>交易日</th>
+                      <th>推送</th>
+                      <th>命中</th>
+                      <th>命中率</th>
+                    </tr>
+                  </thead>
+                  <tbody data-history-rows></tbody>
+                </table>
+              </div>
+            </div>
+            <aside class="replay-card" aria-labelledby="replay-title">
+              <div class="replay-topline">
+                <span>AI 复盘摘要</span>
+                <span class="tag tag-neutral" data-review-date>最近复盘</span>
+              </div>
+              <h3 id="replay-title">从结果里找下一次的过滤器</h3>
+              <div class="review-body" data-review-body>
+                <p class="loading-copy">正在读取复盘内容…</p>
+              </div>
+              <button class="text-button" type="button" data-expand-review>阅读完整复盘</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell content-section" id="market" aria-labelledby="market-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker"><span>03</span>战场数据</p>
+            <h2 id="market-title">先看合力，再看个股</h2>
+            <p>市场宽度决定容错，板块集中度决定持续性。</p>
+          </div>
+        </div>
+
+        <div class="market-grid">
+          <article class="market-card breadth-card">
+            <div class="card-heading">
+              <div>
+                <span class="panel-label">市场宽度</span>
+                <h3>上涨 <strong data-market-up>--</strong> 家</h3>
+              </div>
+              <span class="market-date" data-market-date>--</span>
+            </div>
+            <div class="breadth-bar" aria-label="上涨与下跌家数比例">
+              <span class="breadth-up" data-breadth-up></span>
+              <span class="breadth-down" data-breadth-down></span>
+            </div>
+            <div class="breadth-labels">
+              <span><i class="up-mark"></i>上涨 <b data-market-up-small>--</b></span>
+              <span><i class="down-mark"></i>下跌 <b data-market-down-small>--</b></span>
+            </div>
+            <div class="mini-stats">
+              <div><span>平均涨跌</span><strong data-market-average>--</strong></div>
+              <div><span>平均换手</span><strong data-market-turnover>--</strong></div>
+            </div>
+          </article>
+
+          <article class="market-card sectors-card">
+            <div class="card-heading">
+              <div>
+                <span class="panel-label">板块梯队</span>
+                <h3>涨停集中方向</h3>
+              </div>
+              <span class="tag tag-accent">按家数</span>
+            </div>
+            <div class="sector-list" data-sector-list></div>
+          </article>
+        </div>
+
+        <div class="board-panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-label">最新首板池</span>
+              <h3 data-board-title>--</h3>
+            </div>
+            <label class="field board-search">
+              <span class="sr-only">搜索首板</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input type="search" data-board-search placeholder="筛选首板">
+            </label>
+          </div>
+          <div class="board-table-wrap">
+            <table class="data-table board-table">
+              <thead>
+                <tr>
+                  <th>股票</th>
+                  <th>板块</th>
+                  <th>连板</th>
+                  <th class="numeric">涨跌幅</th>
+                  <th class="numeric">换手</th>
+                  <th class="numeric">成交额</th>
+                  <th class="numeric">封板</th>
+                </tr>
+              </thead>
+              <tbody data-board-rows></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <article class="insight-card">
+            <span class="panel-label">失败原因</span>
+            <h3>复盘中最常出现的失手</h3>
+            <div class="reason-list" data-fail-reasons></div>
+          </article>
+          <article class="insight-card">
+            <span class="panel-label">策略类型</span>
+            <h3>不同晋级路径的历史表现</h3>
+            <div class="type-list" data-push-types></div>
+          </article>
+          <article class="insight-card">
+            <span class="panel-label">跟踪池</span>
+            <h3>仍在观察的标的</h3>
+            <div class="tracking-list" data-tracking-list></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-section" id="guide" aria-labelledby="guide-title">
+        <div class="section-shell content-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker"><span>04</span>使用说明</p>
+              <h2 id="guide-title">把工具用在正确的位置</h2>
+              <p>它负责整理信号，你负责判断环境、控制仓位并承担结果。</p>
+            </div>
+          </div>
+          <div class="guide-grid">
+            <article>
+              <span class="guide-number">01</span>
+              <h3>先看环境</h3>
+              <p>首板数量、上涨家数和板块集中度，比单只股票评分更早决定今天的容错空间。</p>
+            </article>
+            <article>
+              <span class="guide-number">02</span>
+              <h3>再读候选</h3>
+              <p>评分是规则结果，不是上涨概率。竞价缺口过大、炸板次数过多，都应降低预期。</p>
+            </article>
+            <article>
+              <span class="guide-number">03</span>
+              <h3>最后复盘</h3>
+              <p>连续看命中率与失败原因，避免被单次成功放大信心，也避免被单次失败打乱纪律。</p>
+            </article>
+          </div>
+          <div class="guide-callout">
+            <div>
+              <span class="panel-label">数据更新</span>
+              <h3>本地导出，GitHub Pages 静态发布</h3>
+              <p>每天复盘完成后运行一次导出脚本，再提交数据文件即可更新公开页面。</p>
+            </div>
+            <button class="button button-primary" type="button" data-open-deploy>
+              查看更新步骤
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#overview">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M8 34 17 22l8 7L40 9l-6 21-11 9-8-7-7 2Z"></path><circle cx="38" cy="10" r="4"></circle></svg>
+            </span>
+            <span class="brand-copy"><strong>短线连板</strong><small>一进二研究台</small></span>
+          </a>
+          <p>以历史数据和明确规则辅助研究，不提供荐股或收益承诺。</p>
+        </div>
+        <div class="footer-links">
+          <a href="#signals">今日候选</a>
+          <a href="#history">历史复盘</a>
+          <a href="#market">首板池</a>
+          <button type="button" data-open-guide>数据口径</button>
+        </div>
+        <div class="footer-meta">
+          <span>数据源：Hermes 本地研究数据库</span>
+          <span>最后生成：<b data-generated-at>--</b></span>
+        </div>
+      </div>
+      <div class="section-shell footer-bottom">
+        <span>© <span data-current-year>2026</span> 短线连板研究台</span>
+        <span>仅供研究与学习 · 不构成投资建议</span>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="stock-modal" aria-labelledby="stock-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="panel-label">候选详情</span>
+          <h2 id="stock-modal-title">股票详情</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="关闭详情">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" data-stock-modal-body></div>
+    </dialog>
+
+    <dialog class="modal guide-modal" id="guide-modal" aria-labelledby="guide-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="panel-label">口径与边界</span>
+          <h2 id="guide-modal-title">如何正确阅读这页</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="关闭说明">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body prose">
+        <h3>首板池</h3>
+        <p>展示最近交易日进入首板统计池的股票。涨停样本数来自全市场 K 线，两者口径不同。</p>
+        <h3>历史命中</h3>
+        <p>只统计已推送候选在下一交易日收盘涨停的结果。未推送的遗漏标的不会进入命中率分母。</p>
+        <h3>评分</h3>
+        <p>评分是本地规则对竞价、封板、板块、市值等维度的综合结果，不是统计概率，也不等同于建议买入。</p>
+        <h3>风险边界</h3>
+        <p>数据可能存在延迟、缺失或修正；历史结果不代表未来。请独立判断并自行承担风险。</p>
+      </div>
+    </dialog>
+
+    <dialog class="modal guide-modal" id="deploy-modal" aria-labelledby="deploy-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="panel-label">维护</span>
+          <h2 id="deploy-modal-title">三步更新公开页面</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="关闭更新说明">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body prose">
+        <ol class="deploy-steps">
+          <li><strong>导出数据</strong><span>运行 <code>scripts/export_dashboard.py</code>，更新 <code>data/dashboard.json</code>。</span></li>
+          <li><strong>提交代码</strong><span>执行 <code>git add</code>、<code>git commit</code>，说明本次数据日期。</span></li>
+          <li><strong>推送发布</strong><span>执行 <code>git push</code>，GitHub Actions 会自动重新部署 Pages。</span></li>
+        </ol>
+        <p>仓库首次发布时，需要在 GitHub 的 Pages 设置中选择 <code>GitHub Actions</code> 作为部署来源。</p>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="./assets/app.js" defer></script>
+  </body>
+</html>
