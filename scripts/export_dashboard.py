@@ -111,6 +111,21 @@ def compact_board(row: dict[str, Any]) -> dict[str, Any]:
     out["last_seal"] = row.get("last_seal")
     out["bomb_count"] = row.get("bomb_count")
     out["date"] = row.get("date")
+    stat_days, stat_hits = parse_board_stat(str(row.get("stat") or ""))
+    streak = 0
+    raw = row.get("raw_json")
+    if raw:
+        try:
+            raw_data = json.loads(raw) if isinstance(raw, str) else raw
+            streak = int(float(raw_data.get("连板数") or 0))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            streak = 0
+    if not streak:
+        streak = stat_hits
+    out["stat_days"] = stat_days
+    out["stat_hits"] = stat_hits
+    out["streak"] = streak
+    out["stat_label"] = f"{stat_days}天{stat_hits}板" if stat_days and stat_hits else "--"
     return out
 
 
@@ -216,7 +231,7 @@ def build_payload(
         )
         latest_boards.sort(
             key=lambda item: (
-                boards_from_stat(str(item.get("stat") or "")),
+                int(item.get("streak") or 0),
                 float(item.get("amount") or 0),
             ),
             reverse=True,
@@ -432,7 +447,7 @@ def build_payload(
                 "top_score": top_score,
                 "latest_first_boards": len(latest_boards),
                 "max_boards": max(
-                    (boards_from_stat(str(item.get("stat") or "")) for item in latest_boards),
+                    (int(item.get("streak") or 0) for item in latest_boards),
                     default=0,
                 ),
             },
@@ -459,11 +474,12 @@ def build_payload(
         conn.close()
 
 
-def boards_from_stat(stat: str) -> int:
+def parse_board_stat(stat: str) -> tuple[int, int]:
     try:
-        return int(stat.split("/", 1)[0])
+        days, hits = stat.split("/", 1)
+        return int(days), int(hits)
     except (TypeError, ValueError):
-        return 0
+        return 0, 0
 
 
 def compact_board_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:

@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#f3f0e8">
     <meta
       name="description"
-      content="短线连板一进二研究台：候选筛选、历史命中、首板池、板块梯队与复盘归因。仅供研究学习。"
+      content="短线连板一进二研究台：候选筛选、历史命中、最新涨停池、板块梯队与复盘归因。仅供研究学习。"
     >
     <meta property="og:title" content="短线连板 · 一进二研究台">
     <meta property="og:description" content="把复杂盘面，收敛为少数可验证的信号。">
@@ -147,7 +147,7 @@
         <a href="#morning">早盘</a>
         <a href="#signals">候选</a>
         <a href="#history">复盘</a>
-        <a href="#market">首板池</a>
+        <a href="#market">涨停池</a>
         <a href="#guide">说明</a>
       </nav>
 
@@ -230,7 +230,7 @@
 
       <section class="metric-band section-shell" aria-label="核心数据摘要">
         <article class="metric-item">
-          <span>首板池</span>
+          <span>涨停池</span>
           <strong data-metric-boards>--</strong>
           <small>最近交易日</small>
         </article>
@@ -482,7 +482,7 @@
         <div class="board-panel">
           <div class="panel-head">
             <div>
-              <span class="panel-label">最新首板池</span>
+              <span class="panel-label">最新涨停池</span>
               <h3 data-board-title>--</h3>
             </div>
             <label class="field board-search">
@@ -497,7 +497,8 @@
                 <tr>
                   <th>股票</th>
                   <th>板块</th>
-                  <th>连板</th>
+                  <th>近期统计</th>
+                  <th>当前连板</th>
                   <th class="numeric">涨跌幅</th>
                   <th class="numeric">换手</th>
                   <th class="numeric">成交额</th>
@@ -582,7 +583,7 @@
         <div class="footer-links">
           <a href="#signals">今日候选</a>
           <a href="#history">历史复盘</a>
-          <a href="#market">首板池</a>
+          <a href="#market">涨停池</a>
           <button type="button" data-open-guide>数据口径</button>
         </div>
         <div class="footer-meta">
@@ -620,8 +621,8 @@
         </button>
       </div>
       <div class="modal-body prose">
-        <h3>首板池</h3>
-        <p>展示最近交易日进入首板统计池的股票。涨停样本数来自全市场 K 线，两者口径不同。</p>
+        <h3>最新涨停池</h3>
+        <p>展示最近交易日的涨停股票，并拆分“近期几天几板”和“当前连板数”，避免把两个指标混在一起。</p>
         <h3>历史命中</h3>
         <p>只统计已推送候选在下一交易日收盘涨停的结果。未推送的遗漏标的不会进入命中率分母。</p>
         <h3>评分</h3>

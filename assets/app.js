@@ -185,7 +185,7 @@ function renderBriefing(data, sentiment) {
   );
   setText(
     "[data-briefing-body]",
-    `首板池 ${summary.latest_first_boards} 家，全市场上涨 ${market.up} 家、下跌 ${market.down} 家，涨停样本 ${market.limit_up} 家。${
+    `涨停池 ${summary.latest_first_boards} 家，全市场上涨 ${market.up} 家、下跌 ${market.down} 家，涨停样本 ${market.limit_up} 家。${
       topSectors.length
         ? `资金主要聚集在${topSectors.map((item) => `${item.name}（${item.count} 家）`).join("、")}，机会更偏向结构而非全面扩散。`
         : "板块方向暂未形成明显集中。"
@@ -658,7 +658,10 @@ function renderBoardRows(boards) {
             </div>
           </td>
           <td>${escapeHtml(item.industry || "未归类")}</td>
-          <td><span class="board-stat">${escapeHtml(item.stat || "--")}</span>${
+          <td><span class="board-stat">${escapeHtml(item.stat_label || item.stat || "--")}</span></td>
+          <td><span class="board-streak ${Number(item.streak) >= 3 ? "is-high" : ""}">${
+            Number(item.streak) > 0 ? `${formatNumber(item.streak)}连板` : "--"
+          }</span>${
             Number(item.bomb_count) > 0 ? `<span class="bomb-warning">炸${item.bomb_count}</span>` : ""
           }</td>
           <td class="numeric ${Number(item.pct) > 0 ? "positive" : ""}">${formatPercent(item.pct, 2, true)}</td>
