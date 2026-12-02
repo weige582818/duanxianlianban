@@ -23,6 +23,9 @@ DEFAULT_OUT = ROOT / "data" / "dashboard.json"
 DEFAULT_REVIEW_DIR = Path(
     r"C:\Users\Administrator\AppData\Local\hermes\cron\output\77bba5d072c1"
 )
+DEFAULT_MORNING_DIR = Path(
+    r"C:\Users\Administrator\AppData\Local\hermes\cron\output\1650e90dbd51"
+)
 SHANGHAI = timezone(timedelta(hours=8))
 
 
@@ -111,10 +114,10 @@ def compact_board(row: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def read_latest_review(review_dir: Path) -> dict[str, Any] | None:
-    if not review_dir.exists():
+def read_latest_report(report_dir: Path, title: str) -> dict[str, Any] | None:
+    if not report_dir.exists():
         return None
-    files = sorted(review_dir.glob("*.md"), key=lambda path: path.name)
+    files = sorted(report_dir.glob("*.md"), key=lambda path: path.name)
     for path in reversed(files):
         try:
             content = path.read_text(encoding="utf-8", errors="replace")
@@ -125,13 +128,17 @@ def read_latest_review(review_dir: Path) -> dict[str, Any] | None:
         if body:
             return {
                 "date": path.stem[:10],
-                "title": "最近交易日复盘",
+                "title": title,
                 "markdown": body[:12000],
             }
     return None
 
 
-def build_payload(db_path: Path, review_dir: Path) -> dict[str, Any]:
+def build_payload(
+    db_path: Path,
+    review_dir: Path,
+    morning_dir: Path,
+) -> dict[str, Any]:
     if not db_path.exists():
         raise FileNotFoundError(f"Hermes database not found: {db_path}")
 
@@ -444,7 +451,8 @@ def build_payload(db_path: Path, review_dir: Path) -> dict[str, Any]:
             },
             "patterns": patterns,
             "tracking": tracking,
-            "latest_review": read_latest_review(review_dir),
+            "latest_morning": read_latest_report(morning_dir, "早盘竞价推送"),
+            "latest_review": read_latest_report(review_dir, "收盘复盘"),
         }
         return payload
     finally:
@@ -487,9 +495,15 @@ def parse_args() -> argparse.Namespace:
         help="Hermes afternoon-review output directory",
     )
     parser.add_argument(
+        "--morning-dir",
+        type=Path,
+        default=DEFAULT_MORNING_DIR,
+        help="Hermes morning-push output directory",
+    )
+    parser.add_argument(
         "--no-review",
         action="store_true",
-        help="Do not include the latest review text",
+        help="Do not include the latest morning and afternoon report text",
     )
     return parser.parse_args()
 
@@ -497,7 +511,8 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     review_dir = Path("__missing__") if args.no_review else args.review_dir
-    payload = build_payload(args.db.resolve(), review_dir)
+    morning_dir = Path("__missing__") if args.no_review else args.morning_dir
+    payload = build_payload(args.db.resolve(), review_dir, morning_dir)
     write_payload(payload, args.out.resolve())
     print(
         f"Exported {len(payload['candidates'])} candidates, "

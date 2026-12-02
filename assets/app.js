@@ -137,6 +137,7 @@ function hydratePage(data) {
   setText("[data-current-year]", String(meta.generated_at || "").slice(0, 4) || new Date().getFullYear());
 
   renderBriefing(data, sentiment);
+  renderMorning(data.latest_morning);
   populateDateFilter(data.candidates);
   bindCandidateControls();
   applyCandidateFilters();
@@ -552,26 +553,66 @@ function renderReview(review) {
     return;
   }
   setText("[data-review-date]", formatDate(review.date, true));
-  const blocks = review.markdown
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .slice(0, 40);
-
-  body.innerHTML = blocks
-    .map((line) => reviewLine(line))
-    .filter(Boolean)
-    .join("");
+  body.innerHTML = reportToHtml(review.markdown);
 }
 
-function reviewLine(line) {
-  if (/^```/.test(line)) return "";
-  const escaped = escapeHtml(line.replace(/[*`#]+/g, "").replace(/^[-▸]\s*/, ""));
-  if (/^\*\*.+\*\*$/.test(line) || /^#{1,4}\s/.test(line)) {
-    return `<p class="review-heading">${escaped}</p>`;
+function renderMorning(morning) {
+  const body = $("[data-morning-body]");
+  if (!body) return;
+  if (!morning?.markdown) {
+    setText("[data-morning-date]", "暂无数据");
+    body.innerHTML = '<p>暂未读取到早盘竞价推送，结构化候选数据仍可正常查看。</p>';
+    return;
   }
-  if (/^[-▸]\s*/.test(line)) return `<p>• ${escaped}</p>`;
-  return `<p>${escaped}</p>`;
+  setText("[data-morning-date]", formatDate(morning.date, true));
+  body.innerHTML = reportToHtml(morning.markdown);
+}
+
+function reportToHtml(markdown) {
+  const lines = String(markdown || "").split(/\r?\n/);
+  const output = [];
+  const code = [];
+  let inCode = false;
+
+  const flushCode = () => {
+    if (!code.length) return;
+    output.push(`<div class="report-code">${escapeHtml(code.join("\n"))}</div>`);
+    code.length = 0;
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (/^```/.test(line)) {
+      if (inCode) flushCode();
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) {
+      code.push(rawLine);
+      continue;
+    }
+    if (!line || /^-{3,}$/.test(line)) continue;
+
+    const text = formatReportInline(line);
+    if (/^\*\*.+\*\*$/.test(line)) {
+      const isTitle = /寻龙诀|竞价寻龙/.test(line);
+      output.push(`<p class="${isTitle ? "report-title" : "report-heading"}">${text}</p>`);
+    } else if (/^#{1,6}\s/.test(line)) {
+      output.push(`<p class="report-heading">${formatReportInline(line.replace(/^#{1,6}\s*/, ""))}</p>`);
+    } else if (/^>\s?/.test(line)) {
+      output.push(`<p class="report-quote">${formatReportInline(line.replace(/^>\s?/, ""))}</p>`);
+    } else if (/^[-•▸]\s?/.test(line)) {
+      output.push(`<p>• ${formatReportInline(line.replace(/^[-•▸]\s?/, ""))}</p>`);
+    } else {
+      output.push(`<p>${text}</p>`);
+    }
+  }
+  if (inCode) flushCode();
+  return output.join("");
+}
+
+function formatReportInline(value) {
+  return escapeHtml(value).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 }
 
 function renderMarket(market, sectors) {
@@ -782,6 +823,12 @@ function bindGlobalControls() {
     state.reviewExpanded = !state.reviewExpanded;
     card?.classList.toggle("is-expanded", state.reviewExpanded);
     event.currentTarget.textContent = state.reviewExpanded ? "收起复盘" : "阅读完整复盘";
+  });
+
+  $("[data-expand-morning]")?.addEventListener("click", (event) => {
+    const panel = event.currentTarget.closest(".morning-panel");
+    const expanded = panel?.classList.toggle("is-expanded");
+    event.currentTarget.textContent = expanded ? "收起完整推送" : "展开完整推送";
   });
 
   $("[data-board-search]")?.addEventListener("input", (event) => {
