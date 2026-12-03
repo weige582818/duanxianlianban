@@ -48,6 +48,13 @@ python .\scripts\export_dashboard.py --db "D:\path\hermes_stock.db" --out ".\dat
 
 Supabase 管理员连接信息只保存在本机 `.env.local`，该文件已排除在 Git 之外。
 
+Hermes 已配置两个自动同步任务：
+
+- 工作日 09:35 同步早盘推送
+- 工作日 15:08 同步收盘复盘和最新涨停池
+
+任务只有在数据库日期已经是当天时才会发布，节假日不会产生误更新。
+
 ## 本地预览
 
 由于页面通过 `fetch` 读取 JSON，建议启动一个静态服务器：

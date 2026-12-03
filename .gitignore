@@ -17,6 +17,7 @@ Thumbs.db
 .vscode/
 .env.local
 data/dashboard.json
+.runtime/
 
 # Local Supabase setup material
 supabase/setup-admin.sql
